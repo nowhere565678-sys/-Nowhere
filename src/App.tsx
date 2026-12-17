@@ -1,57 +1,125 @@
 
-import { Link, Route, Routes } from 'react-router'
+import { Route, Routes, Navigate } from 'react-router'
+import { AnimatePresence, motion } from 'framer-motion'
+import { useLocation } from 'react-router'
 
-function HomePage() {
+import AmbientBackground from './components/glass/AmbientBackground'
+import AppShell from './components/layout/AppShell'
+
+import DashboardPage from './features/dashboard/DashboardPage'
+import PlaceholderPage from './features/dashboard/PlaceholderPage'
+
+function AnimatedWorkspace() {
+  const location = useLocation()
+
   return (
-    <main className="min-h-screen flex items-center justify-center p-6">
-      <section className="w-full max-w-2xl rounded-3xl border border-white/20 bg-white/10 p-10 text-center shadow-2xl backdrop-blur-2xl">
-        <p className="mb-3 text-sm font-medium tracking-[0.3em] text-cyan-200">
-          YOUR ACADEMIC LIFE
-        </p>
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={location.pathname}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -8 }}
+        transition={{ duration: 0.2 }}
+      >
+        <Routes location={location}>
+          <Route element={<AppShell />}>
+            <Route path="/" element={<DashboardPage />} />
 
-        <h1 className="text-5xl font-bold tracking-tight text-white">
-          CLASSLY
-        </h1>
+            <Route
+              path="/planner"
+              element={
+                <PlaceholderPage
+                  title="Study Planner"
+                  description="Organize your classes, schedules and study sessions."
+                />
+              }
+            />
 
-        <p className="mt-4 text-white/70">
-          Your Academic Life, Beautifully Organized.
-        </p>
+            <Route
+              path="/tasks"
+              element={
+                <PlaceholderPage
+                  title="Tasks & Assignments"
+                  description="Manage your academic tasks and deadlines."
+                />
+              }
+            />
 
-        <div className="mt-8 flex justify-center">
-          <Link
-            to="/about"
-            className="rounded-xl border border-white/20 bg-white/15 px-6 py-3 text-white transition hover:bg-white/25"
-          >
-            Explore CLASSLY
-          </Link>
-        </div>
+            <Route
+              path="/courses"
+              element={
+                <PlaceholderPage
+                  title="Learning Hub"
+                  description="Explore courses and organize your learning."
+                />
+              }
+            />
 
-        <p className="mt-8 text-xs text-white/50">
-          Project Foundation — Phase 1
-        </p>
-      </section>
-    </main>
-  )
-}
+            <Route
+              path="/notes"
+              element={
+                <PlaceholderPage
+                  title="My Notes"
+                  description="Keep your academic knowledge organized."
+                />
+              }
+            />
 
-function AboutPage() {
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-5 p-6 text-white">
-      <h1 className="text-3xl font-bold">CLASSLY is ready.</h1>
-      <Link to="/" className="text-cyan-200 underline">
-        Back to Home
-      </Link>
-    </main>
+            <Route
+              path="/focus"
+              element={
+                <PlaceholderPage
+                  title="Focus Mode"
+                  description="Build productive study habits."
+                />
+              }
+            />
+
+            <Route
+              path="/analytics"
+              element={
+                <PlaceholderPage
+                  title="Analytics"
+                  description="Understand your learning progress."
+                />
+              }
+            />
+
+            <Route
+              path="/settings"
+              element={
+                <PlaceholderPage
+                  title="Settings"
+                  description="Manage your CLASSLY preferences."
+                />
+              }
+            />
+
+            <Route
+              path="/more"
+              element={
+                <PlaceholderPage
+                  title="More"
+                  description="Explore other CLASSLY workspaces."
+                />
+              }
+            />
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Routes>
+      </motion.div>
+    </AnimatePresence>
   )
 }
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#10182f] text-white">
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-      </Routes>
+    <div className="relative isolate min-h-screen">
+      <AmbientBackground />
+      <div className="relative z-10">
+        <AnimatedWorkspace />
+      </div>
     </div>
   )
 }
